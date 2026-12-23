@@ -101,8 +101,11 @@ for(const name of ['pointerover','focusin','click'])document.addEventListener(na
 document.addEventListener('focusout',()=>show(null));addEventListener('scroll',()=>show(null),true);
 
 function render(data){
-  const github=data.github||{}, commits=data.claude||{}, prompts={}, claude={}, yearAgo=iso(+date(today)-365*DAY);
+  const github=data.github||{}, commits={...data.claude}, secret={}, prompts={}, claude={}, yearAgo=iso(+date(today)-365*DAY);
   for(const days of Object.values(data.prompts||{}))for(const [day,n] of Object.entries(days))if(day>=yearAgo&&n)prompts[day]=(prompts[day]||0)+n;
+  // every computer reports the same private repositories: take the highest number, do not add them up
+  for(const days of Object.values(data.private||{}))for(const [day,n] of Object.entries(days))if(day>=yearAgo)secret[day]=Math.max(secret[day]||0,n);
+  for(const [day,n] of Object.entries(secret))commits[day]=(commits[day]||0)+n;
   for(const source of [commits,prompts])for(const [day,n] of Object.entries(source))claude[day]=(claude[day]||0)+n;
   const on=day=>format(day,{weekday:'short',month:'long',day:'numeric'});
   calendar('github',github,`${plural(sum(github),'contribution')} on GitHub in the last year`,`${plural(Object.keys(github).length,'active day')}, ${recent(github)}`,
