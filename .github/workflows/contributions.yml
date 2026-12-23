@@ -2,8 +2,8 @@ name: Update contribution orbits
 
 on:
   schedule:
-    - cron: "17 22 * * *" # 05:17 in Vietnam
-  workflow_dispatch:
+    - cron: "23 * * * *" # every hour
+  workflow_dispatch: # run now: gh workflow run contributions.yml -R TreConTapViet/TreConTapViet
   push:
     branches: [main]
     paths: [".github/**"]
@@ -28,4 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update contribution orbits"
+          git pull --rebase --quiet
           git push

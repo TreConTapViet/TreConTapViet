@@ -14,6 +14,7 @@ svg{width:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-sele
 .orbit{cursor:pointer;transition:opacity .25s}.orbit .hit{fill:none;stroke:transparent;stroke-width:12}.orbit .line{fill:none;stroke-opacity:.16;transition:stroke-opacity .25s}
 .busy .orbit:not(.on){opacity:.14}.orbit.on .line{stroke-opacity:.75}
 h1{font-size:15px;margin:0;color:var(--dim)}#n{font-size:clamp(56px,9vw,88px);line-height:1;margin:4px 0}#what{color:var(--dim);min-height:3em;margin:0 0 16px}
+#news{margin:16px 0 0;color:var(--dim)}#news.hot{color:var(--hot)}.record #glow{animation:pulse 3.6s cubic-bezier(.4,0,.2,1) infinite}@keyframes pulse{50%{transform:scale(1.65)}}@media(prefers-reduced-motion:reduce){.record #glow{animation:none;transform:scale(1.4)}}
 ul{list-style:none;margin:0;padding:0}button,a{font:inherit;color:inherit}
 li button{display:grid;grid-template-columns:4.5em 1fr 2em;gap:8px;width:100%;min-height:36px;align-items:center;background:none;border:0;border-radius:6px;padding:0 8px;margin-left:-8px;text-align:left;cursor:pointer;transition:background .2s}
 li button:hover,li button.on{background:#ffffff12}li span:first-child{color:var(--dim)}li span:nth-child(2){color:var(--hot);overflow:hidden;white-space:nowrap}li span:last-child{text-align:right}
@@ -25,7 +26,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
 <body>
 <main>
   <svg viewBox="-260 -190 520 380" role="img" aria-label="Contributions orbiting a black hole. The list beside it has the same data."><defs><radialGradient id="g"><stop offset=".45" stop-color="#ffb066" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient></defs><g id="sky"></g></svg>
-  <section aria-live="polite"><h1>Trần Nhật Minh on GitHub</h1><div id="n">…</div><p id="what">Loading</p><ul id="days"></ul></section>
+  <section aria-live="polite"><h1>Trần Nhật Minh on GitHub</h1><div id="n">…</div><p id="what">Loading</p><ul id="days"></ul><p id="news"></p></section>
 </main>
 <footer><button id="pause" type="button">Pause</button><span>Drag to tilt. Newest days orbit closest.</span><a href="https://github.com/TreConTapViet">Back to GitHub</a></footer>
 <script>
@@ -34,7 +35,7 @@ const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const
 const mix=t=>{const [a,b,k]=t<.5?[[255,246,228],[255,168,84],t*2]:[[255,168,84],[150,66,28],t*2-1];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k))})`};
 const name=d=>new Date(d+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let orbits=[],flat=.36,time=0,last=0,paused=calm,picked=null,total=0;
+let claude={},orbits=[],flat=.36,time=0,last=0,paused=calm,picked=null,total=0;
 
 function show(day,keep){
   const o=orbits.find(o=>o.day===day);
@@ -43,7 +44,8 @@ function show(day,keep){
   $('sky').classList.toggle('busy',!!target);
   for(const x of orbits){x.group.classList.toggle('on',x===target);x.row?.classList.toggle('on',x===target)}
   $('n').textContent=target?target.count:total;
-  $('what').textContent=target?`contribution${target.count>1?'s':''} on ${name(target.day)}`:'contributions in the last year';
+  const helped=target?claude[target.day]||0:Object.values(claude).reduce((s,n)=>s+n,0);
+  $('what').textContent=(target?`contribution${target.count>1?'s':''} on ${name(target.day)}`:'contributions in the last year')+(helped?`, ${helped} commits made with Claude`:'');
 }
 function place(){
   for(const o of orbits){
@@ -57,11 +59,13 @@ function place(){
 }
 function tick(now){const step=Math.min(.05,(now-last)/1000);last=now;if(!paused){time+=step;place()}requestAnimationFrame(tick)}
 
-fetch('contributions.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
-  const all=Object.entries(data);total=all.reduce((s,[,n])=>s+n,0);
+// The repository copy is refreshed every hour; the copy next to this page is the fallback.
+const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+load('https://raw.githubusercontent.com/TreConTapViet/TreConTapViet/main/docs/contributions.json').catch(()=>load('contributions.json')).then(data=>{
+  claude=data.claude||{};const all=Object.entries(data.github||data);total=all.reduce((s,[,n])=>s+n,0);
   const recent=all.sort((a,b)=>b[0].localeCompare(a[0])).slice(0,10), top=Math.max(...recent.map(d=>d[1]));
   const sky=$('sky');sky.setAttribute('transform','rotate(-13)');
-  el('circle',{r:66,fill:'url(#g)'},sky);el('circle',{r:27,fill:'#000',stroke:'#ffe2bd','stroke-width':1.5},sky);
+  el('circle',{id:'glow',r:66,fill:'url(#g)'},sky);el('circle',{r:27,fill:'#000',stroke:'#ffe2bd','stroke-width':1.5},sky);
   orbits=recent.map(([day,count],i)=>{
     const r=52+i*(190/Math.max(1,recent.length-1)), tone=mix(i/Math.max(1,recent.length-1)), group=el('g',{class:'orbit','text-anchor':'middle'},sky);
     const lines=[el('ellipse',{rx:r,class:'line',stroke:tone},group),el('ellipse',{rx:r,class:'hit'},group)];
@@ -76,6 +80,10 @@ fetch('contributions.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(dat
     b.onclick=()=>show(o.day,true);b.onpointerenter=e=>e.pointerType==='mouse'&&show(o.day);b.onpointerleave=e=>e.pointerType==='mouse'&&show(null);
     o.row=b;li.append(b);$('days').append(li);
   }
+  const most=Math.max(...all.map(d=>d[1])), [best]=all.filter(d=>d[1]===most).map(d=>d[0]).sort(), before=Math.max(0,...all.filter(d=>d[0]<best).map(d=>d[1]));
+  const fresh=before>0&&Date.now()-new Date(best+'T00:00')<7*864e5;
+  $('news').textContent=fresh?`New record: ${most} on ${name(best)}, was ${before}`:`Record to beat: ${most} on ${name(best)}`;
+  $('news').classList.toggle('hot',fresh);$('sky').classList.toggle('record',fresh);
   show(null);place();requestAnimationFrame(tick);
 }).catch(()=>{$('n').textContent='—';$('what').textContent='Could not load the data. Reload to try again.'});
 

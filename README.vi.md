@@ -56,7 +56,7 @@ Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không 
   </picture>
 </a></p>
 
-Mỗi ký tự là một đóng góp trên GitHub, quỹ đạo gần tâm nhất là ngày hoạt động mới nhất. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày. Hình tự vẽ lại mỗi sáng.
+Mỗi ký tự là một đóng góp trên GitHub, quỹ đạo gần tâm nhất là ngày hoạt động mới nhất. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày. Hình tự cập nhật mỗi giờ và phát sáng khi mình vượt kỷ lục ngày.
 
 **[Đội ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
 

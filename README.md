@@ -56,7 +56,7 @@ A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no co
   </picture>
 </a></p>
 
-Every character is one GitHub contribution, and the closest orbit is my latest active day. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to explore each day. It redraws itself every morning.
+Every character is one GitHub contribution, and the closest orbit is my latest active day. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to explore each day. It updates every hour and glows when I beat my best day.
 
 **[Team ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
 
