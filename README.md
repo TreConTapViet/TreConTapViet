@@ -73,7 +73,7 @@ Both calendars update by themselves as I work, and my best day glows when I brea
 - **Backend:** Node.js, Express, Firebase Authentication, Firestore, security rules
 - **AI:** Gemini API, Claude Code
 - **Practice:** Architecture docs, decision records, unit tests for core logic, performance budgets, accessibility
-- **Languages:** Vietnamese (native), English (Aptis B1)
+- **Languages:** Vietnamese (native), English (Aptis B2)
 
 <br>
 
