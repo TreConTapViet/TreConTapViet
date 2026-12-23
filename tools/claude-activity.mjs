@@ -41,7 +41,7 @@ function sync(state, force) {
   if (!usage || (!force && (usage === state.sent || Date.now() - state.sentAt < EVERY))) return null;
   state.sentAt = Date.now(); // also throttles retries while offline
   writeJson(STATE, state);
-  const run = spawnSync('gh', ['workflow', 'run', 'contributions.yml', '-R', REPO, '-f', `machine=${state.machine}`, '-f', `usage=${usage}`],
+  const run = spawnSync('gh', ['workflow', 'run', 'contributions.yml', '-R', REPO, '--ref', 'main', '-f', `machine=${state.machine}`, '-f', `usage=${usage}`],
     { encoding: 'utf8', timeout: 25000, windowsHide: true });
   if (run.status === 0) { state.sent = usage; writeJson(STATE, state); return true; }
   return (run.error?.code === 'ENOENT' ? 'GitHub CLI (gh) is not installed.' : (run.stderr || String(run.error || 'unknown error')).trim());
