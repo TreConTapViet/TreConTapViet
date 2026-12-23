@@ -1,7 +1,7 @@
 """Draw two contribution calendars for the profile: GitHub activity (green) and work with Claude Code (orange).
 
 One square = one day, brighter = busier. Claude Code activity is the number of commits with a "Co-Authored-By: Claude"
-line plus the prompts reported by tools/claude-activity.mjs.
+line plus the prompts, and the commits in private repositories, reported by tools/claude-activity.mjs.
 A day that beats every earlier day is announced as a new record for a week.
   In the workflow:  GITHUB_TOKEN=... python contributions.py <login>
   Offline preview:  python contributions.py --data data.json   ({"github": {"2026-12-01": 3}, "claude": {...}, "prompts": {"machine": {...}}})
@@ -24,7 +24,6 @@ SWEEP = 7  # seconds for one pass of light across the year
 GREEN = ("#161b22", "#0e4429", "#006d32", "#26a641", "#39d353")
 ORANGE = ("#161b22", "#4a2413", "#8a4120", "#cf6a35", "#ff9a5c")
 NAMES = {"Trần Nhật Minh", "nhatzmynh"}
-PRIVATE = {"2026-12-05": 11}  # commits with Claude in a private repository, which the workflow token cannot read
 CLAUDE = re.compile(r"^co-authored-by:.*(claude|anthropic)", re.I | re.M)
 QUERY = """query($login:String!){user(login:$login){createdAt contributionsCollection{
 contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
@@ -64,7 +63,7 @@ def fetch_claude(login, since):
     Some commits were made with an unlinked computer e-mail, so the author name counts too. A commit that was
     rebased or cherry-picked onto another branch keeps its date and title, and is counted once.
     """
-    seen, counts = set(), dict(PRIVATE)
+    seen, counts = set(), {}
     for repo in pages(f"users/{login}/repos?type=owner"):
         if repo["fork"]:
             continue
@@ -167,6 +166,16 @@ def merge_prompts(stored, machine, usage):
     return stored
 
 
+def replace_commits(stored, machine, commits):
+    """Keep one computer's latest count of commits in private repositories, which the workflow token cannot read.
+
+    Each report covers the whole year, so it replaces the last one: a repository that becomes public is not counted twice.
+    """
+    if commits and re.fullmatch(r"[0-9a-f]{6}", machine or ""):
+        stored[machine] = {day: int(n) for day, n in re.findall(r"(20\d\d-[01]\d-[0-3]\d)=(\d{1,4})(?=,|$)", commits)}
+    return stored
+
+
 def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
@@ -189,12 +198,19 @@ def main():
             print(f"::warning::Claude commits not refreshed: {error}")
             data["claude"] = old.get("claude", {})
         data["prompts"] = merge_prompts(old.get("prompts", {}), os.environ.get("MACHINE"), os.environ.get("USAGE"))
+        data["private"] = replace_commits(old.get("private", {}), os.environ.get("MACHINE"), os.environ.get("COMMITS"))
     since, prompts = (today - dt.timedelta(days=365)).isoformat(), {}
     for days in data.setdefault("prompts", {}).values():
         for day, count in days.items():
             if since <= day <= today.isoformat() and count:
                 prompts[day] = prompts.get(day, 0) + count
-    github, commits = data["github"], data["claude"]
+    github, commits, private = data["github"], dict(data["claude"]), {}
+    for days in data.setdefault("private", {}).values():  # computers see the same repositories: take the highest, do not add up
+        for day, count in days.items():
+            if since <= day <= today.isoformat():
+                private[day] = max(private.get(day, 0), count)
+    for day, count in private.items():
+        commits[day] = commits.get(day, 0) + count
     claude = {day: commits.get(day, 0) + prompts.get(day, 0) for day in {*commits, *prompts}}
     split = plural(sum(commits.values()), "commit") + (f" and {plural(sum(prompts.values()), 'prompt')}" if prompts else "")
     calendars = (

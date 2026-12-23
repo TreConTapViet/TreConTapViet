@@ -11,6 +11,9 @@ on:
       usage:
         description: Claude Code prompts per day, such as 2026-12-23=12
         required: false
+      commits:
+        description: Commits with Claude per day in private repositories, same format, or none
+        required: false
   push:
     branches: [main]
     paths: [".github/**"]
@@ -30,6 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MACHINE: ${{ inputs.machine }}
           USAGE: ${{ inputs.usage }}
+          COMMITS: ${{ inputs.commits }}
       - name: Commit if something changed
         run: |
           git add assets docs
