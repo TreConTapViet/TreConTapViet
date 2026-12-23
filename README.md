@@ -29,7 +29,7 @@ A virtual fitting room. Enter your measurements, dress a 3D mannequin, and let a
 
 **Stack:** React, TypeScript, Three.js, Tailwind CSS, Firebase, Express, Gemini API
 
-**[Visit website](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Source code](https://github.com/TreConTapViet/ENIAC) &nbsp;·&nbsp; [Architecture](https://github.com/TreConTapViet/ENIAC/blob/HEAD/architecture/kien-truc.md)
+**[Visit website](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Source code](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Architecture](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
 
 ### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
 

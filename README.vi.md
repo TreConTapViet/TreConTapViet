@@ -29,7 +29,7 @@ Phòng thử đồ ảo. Nhập số đo, mặc đồ cho ma-nơ-canh 3D, và đ
 
 **Công nghệ:** React, TypeScript, Three.js, Tailwind CSS, Firebase, Express, Gemini API
 
-**[Mở trang web](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Mã nguồn](https://github.com/TreConTapViet/ENIAC) &nbsp;·&nbsp; [Kiến trúc](https://github.com/TreConTapViet/ENIAC/blob/HEAD/architecture/kien-truc.md)
+**[Mở trang web](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Mã nguồn](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Kiến trúc](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
 
 ### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
 
