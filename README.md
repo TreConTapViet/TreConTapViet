@@ -65,16 +65,6 @@ A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no co
 
 Both calendars update by themselves as I work, and my best day glows when I break a record. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to see each day.
 
-**[Team ENIAC](https://github.com/TreConTapViet/ENIAC/commits)**, Smart Wardrobe
-
-- [System architecture documents](https://github.com/TreConTapViet/ENIAC/commit/8c51b3d8937d6b9ef77fb8103599783c3a786dd7): C4 and UML diagrams, a permission model and 6 decision records
-- [Guest accounts](https://github.com/TreConTapViet/ENIAC/commit/0da6e98fc891947bf83a0fab7bdd67efc1e25b80) that upgrade to full accounts without losing data, saved locally first and then synced to Firestore
-- [Live weather for 34 provinces](https://github.com/TreConTapViet/ENIAC/commit/b99bffe38de470d88d0cb01134481dd4e32ef50e) from a single cached request, with a fallback when the service is down
-- [Light and dark themes](https://github.com/TreConTapViet/ENIAC/commit/99e96de0502f4e2ae0596aae8d80390c6b43611c) from one source of truth, and a [mobile layout](https://github.com/TreConTapViet/ENIAC/commit/9d6275d829817ef8321532e4a05063a50656343a)
-- [Draggable chat bubble](https://github.com/TreConTapViet/ENIAC/commit/825b9e1d7a8b0f280546b9933a3ff090b0b61a3e) for the AI stylist
-
-I pair-program with Claude Code and credit it openly: [see the co-authored commits](https://github.com/search?q=repo%3ATreConTapViet%2FENIAC+%22Co-Authored-By%3A+Claude%22&type=commits).
-
 <br>
 
 ## Skills
@@ -94,12 +84,6 @@ Software Engineering, cohort K26
 
 <br>
 
-## Contact
-
-I am looking for a fullstack internship. The best way to reach me is email: **[minhmamu9559@gmail.com](mailto:minhmamu9559@gmail.com)**
-
-<br>
-
 <details>
 <summary>How the black hole works</summary>
 
@@ -110,3 +94,25 @@ Every frame is made of text characters. A Python script bends light rays around 
 References: [Bruneton 2020](https://ebruneton.github.io/black_hole_shader/paper.pdf), [James et al. 2015](https://arxiv.org/abs/1502.03808) (the *Interstellar* paper), [NASA SVS 13326](https://svs.gsfc.nasa.gov/13326).
 
 </details>
+
+<br>
+
+## Contact
+
+<div align="center">
+
+**Trần Nhật Minh** &nbsp;·&nbsp; nmzint
+
+Software Engineering student, Saigon University (SGU), cohort K26<br>
+Ho Chi Minh City, Vietnam<br>
+Open to fullstack internships
+
+| Gmail | Outlook (university) |
+| :---: | :---: |
+| [minhmamu9559@gmail.com](mailto:minhmamu9559@gmail.com) | [3126560055@sv.sgu.edu.vn](mailto:3126560055@sv.sgu.edu.vn) |
+
+[GitHub](https://github.com/TreConTapViet) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/nmzint) &nbsp;·&nbsp; [Smart Wardrobe](https://eniac-beta.vercel.app/welcome)
+
+<sub>© 2026 Trần Nhật Minh</sub>
+
+</div>

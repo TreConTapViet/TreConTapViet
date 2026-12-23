@@ -65,16 +65,6 @@ Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không 
 
 Cả hai bảng tự cập nhật khi mình làm việc, và ngày kỷ lục sẽ phát sáng. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày.
 
-**[Đội ENIAC](https://github.com/TreConTapViet/ENIAC/commits)**, Smart Wardrobe
-
-- [Bộ tài liệu kiến trúc](https://github.com/TreConTapViet/ENIAC/commit/8c51b3d8937d6b9ef77fb8103599783c3a786dd7): sơ đồ C4 và UML, mô hình phân quyền, 6 quyết định kiến trúc (ADR)
-- [Tài khoản khách](https://github.com/TreConTapViet/ENIAC/commit/0da6e98fc891947bf83a0fab7bdd67efc1e25b80) nâng cấp thành tài khoản thật mà không mất dữ liệu, lưu trên máy trước rồi mới đồng bộ Firestore
-- [Thời tiết thật cho 34 tỉnh thành](https://github.com/TreConTapViet/ENIAC/commit/b99bffe38de470d88d0cb01134481dd4e32ef50e) trong một lần gọi có cache, có dự phòng khi dịch vụ lỗi
-- [Giao diện sáng/tối](https://github.com/TreConTapViet/ENIAC/commit/99e96de0502f4e2ae0596aae8d80390c6b43611c) dùng chung một nguồn, và [bố cục điện thoại](https://github.com/TreConTapViet/ENIAC/commit/9d6275d829817ef8321532e4a05063a50656343a)
-- [Bong bóng chat kéo thả](https://github.com/TreConTapViet/ENIAC/commit/825b9e1d7a8b0f280546b9933a3ff090b0b61a3e) cho trợ lý AI
-
-Mình code cùng Claude Code và ghi công rõ ràng: [xem các commit làm chung](https://github.com/search?q=repo%3ATreConTapViet%2FENIAC+%22Co-Authored-By%3A+Claude%22&type=commits).
-
 <br>
 
 ## Kỹ năng
@@ -96,4 +86,20 @@ Kỹ thuật phần mềm, khoá K26
 
 ## Liên hệ
 
-Mình đang tìm vị trí thực tập fullstack. Cách liên hệ nhanh nhất là email: **[minhmamu9559@gmail.com](mailto:minhmamu9559@gmail.com)**
+<div align="center">
+
+**Trần Nhật Minh** &nbsp;·&nbsp; nmzint
+
+Sinh viên Kỹ thuật phần mềm, Đại học Sài Gòn (SGU), khoá K26<br>
+TP. Hồ Chí Minh, Việt Nam<br>
+Đang tìm vị trí thực tập fullstack
+
+| Gmail | Outlook (email trường) |
+| :---: | :---: |
+| [minhmamu9559@gmail.com](mailto:minhmamu9559@gmail.com) | [3126560055@sv.sgu.edu.vn](mailto:3126560055@sv.sgu.edu.vn) |
+
+[GitHub](https://github.com/TreConTapViet) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/nmzint) &nbsp;·&nbsp; [Smart Wardrobe](https://eniac-beta.vercel.app/welcome)
+
+<sub>© 2026 Trần Nhật Minh</sub>
+
+</div>

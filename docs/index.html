@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--ink:#f0f6fc;--dim:#8b949e;--line:#30363d;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:#0d1117;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,900px);place-content:center;gap:24px;padding:40px 16px}
-section{min-width:0}
+section{min-width:0}.links{display:flex;flex-wrap:wrap;gap:4px 20px}
 h1{font-size:24px;font-weight:600;margin:0}header p,footer{color:var(--dim);margin:4px 0 0}
 a{color:inherit;text-underline-offset:3px}a:hover{color:var(--ink)}
 section{border:1px solid var(--line);border-radius:10px;padding:20px 20px 16px}
@@ -40,7 +40,7 @@ h2{font-size:16px;font-weight:600;margin:0;font-variant-numeric:tabular-nums}.ne
 <body>
 <header><h1>Trần Nhật Minh</h1><p>Hover, tap or use the arrow keys to see any day.</p></header>
 <main style="display:contents"><section id="github" aria-label="GitHub contributions"></section><section id="claude" aria-label="Claude Code activity"></section></main>
-<footer><a href="https://github.com/TreConTapViet">Back to GitHub</a></footer>
+<footer><p>Software Engineering student at Saigon University, Ho Chi Minh City. Open to fullstack internships.</p><p class="links"><a href="mailto:minhmamu9559@gmail.com">minhmamu9559@gmail.com</a><a href="mailto:3126560055@sv.sgu.edu.vn">3126560055@sv.sgu.edu.vn</a><a href="https://www.instagram.com/nmzint">Instagram</a><a href="https://github.com/TreConTapViet">GitHub</a></p></footer>
 <div id="tip" role="status"></div>
 <script>
 const WEEKS=53, DAY=864e5, tip=document.getElementById('tip');
