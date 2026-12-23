@@ -51,15 +51,15 @@ A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no co
 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="Calendar of my GitHub contributions in the last year, in green">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-github-still.svg">
+    <img src="assets/calendar-github.svg" width="100%" alt="Calendar of my GitHub contributions in the last year, in green">
   </picture>
 </a></p>
 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
-    <img src="assets/claude-code.svg" width="100%" alt="Calendar of my work with Claude Code in the last year, in orange">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-claude-still.svg">
+    <img src="assets/calendar-claude.svg" width="100%" alt="Calendar of my work with Claude Code in the last year, in orange">
   </picture>
 </a></p>
 

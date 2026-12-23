@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 RECORD_DAYS = 7
 VIETNAM = dt.timezone(dt.timedelta(hours=7))
 WEEKS, CELL, STEP, LEFT, TOP, W, H = 53, 10, 13, 50, 72, 760, 204
-SWEEP = 9  # seconds for one pass of light across the year
+SWEEP = 7  # seconds for one pass of light across the year
 GREEN = ("#161b22", "#0e4429", "#006d32", "#26a641", "#39d353")
 ORANGE = ("#161b22", "#4a2413", "#8a4120", "#cf6a35", "#ff9a5c")
 CLAUDE = re.compile(r"^co-authored-by:.*(claude|anthropic)", re.I | re.M)
@@ -105,6 +105,8 @@ def draw(counts, palette, title, note, today, moving):
         kind = "d" if n else ""
         if record and n == top:
             kind += " best"
+        if day == today and moving:
+            cells.append(f'<rect class="now" x="{x - 1.5}" y="{y - 1.5}" width="{CELL + 3}" height="{CELL + 3}" rx="3" fill="none" stroke="{bright}"/>')
         style = f' class="{kind}" style="animation-delay:{(x / W * 0.5) * SWEEP:.2f}s"' if n and moving else ""
         cells.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{palette[level]}"{style}/>')
     if len(months) > 1 and months[1][0] - months[0][0] < 3:  # no room for a month that is only a week or two wide
@@ -118,10 +120,12 @@ def draw(counts, palette, title, note, today, moving):
 .d{{transform-box:fill-box;transform-origin:center;animation:pop {SWEEP}s ease-in-out infinite}}
 .best{{filter:drop-shadow(0 0 3px {bright})}}
 #light{{animation:sweep {SWEEP}s linear infinite}}
-@keyframes pop{{0%,9%,100%{{transform:scale(1)}}4%{{transform:scale(1.28)}}}}
-@keyframes sweep{{0%{{transform:translateX(-120px)}}50%,100%{{transform:translateX({W}px)}}}}
-@media(prefers-reduced-motion:reduce){{.d,#light{{animation:none}}}}""" if moving else ""
-    light = f"""<defs><linearGradient id="g"><stop stop-color="{bright}" stop-opacity="0"/><stop offset=".5" stop-color="{bright}" stop-opacity=".22"/>\
+.now{{animation:now 2.4s ease-in-out infinite}}
+@keyframes now{{50%{{opacity:.15}}}}
+@keyframes pop{{0%,9%,100%{{transform:scale(1)}}4%{{transform:scale(1.45)}}}}
+@keyframes sweep{{0%{{transform:translateX(-60px) skewX(-18deg)}}50%,100%{{transform:translateX({W + 60}px) skewX(-18deg)}}}}
+@media(prefers-reduced-motion:reduce){{.d,.now,#light{{animation:none}}}}""" if moving else ""
+    light = f"""<defs><linearGradient id="g"><stop stop-color="{bright}" stop-opacity="0"/><stop offset=".5" stop-color="{bright}" stop-opacity=".42"/>\
 <stop offset="1" stop-color="{bright}" stop-opacity="0"/></linearGradient>\
 <pattern id="p" x="{LEFT}" y="{TOP}" width="{STEP}" height="{STEP}" patternUnits="userSpaceOnUse"><rect width="{CELL}" height="{CELL}" rx="2" fill="#fff"/></pattern>\
 <mask id="m"><rect x="{LEFT}" y="{TOP}" width="{WEEKS * STEP}" height="{7 * STEP}" fill="url(#p)"/></mask></defs>
@@ -153,6 +157,11 @@ def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
+def recent(counts, today):
+    since = (today - dt.timedelta(days=29)).isoformat()
+    return f"{sum(n for day, n in counts.items() if day >= since)} in the last 30 days"
+
+
 def main():
     store, today = ROOT / "docs/contributions.json", dt.datetime.now(VIETNAM).date()
     if sys.argv[1] == "--data":
@@ -175,8 +184,8 @@ def main():
     claude = {day: commits.get(day, 0) + prompts.get(day, 0) for day in {*commits, *prompts}}
     split = plural(sum(commits.values()), "commit") + (f" and {plural(sum(prompts.values()), 'prompt')}" if prompts else "")
     calendars = (
-        ("contributions", github, GREEN, f"{plural(sum(github.values()), 'contribution')} on GitHub in the last year", plural(len(github), "active day")),
-        ("claude-code", claude, ORANGE, f"{plural(sum(claude.values()), 'contribution')} with Claude Code in the last year", f"{plural(len(claude), 'active day')}, {split}"),
+        ("calendar-github", github, GREEN, f"{plural(sum(github.values()), 'contribution')} on GitHub in the last year", f"{plural(len(github), 'active day')}, {recent(github, today)}"),
+        ("calendar-claude", claude, ORANGE, f"{plural(sum(claude.values()), 'contribution')} with Claude Code in the last year", f"{split}, {recent(claude, today)}"),
     )
     for name, counts, palette, title, note in calendars:
         for suffix, moving in (("", True), ("-still", False)):

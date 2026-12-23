@@ -51,15 +51,15 @@ Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không 
 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="Lịch đóng góp GitHub trong một năm qua, màu xanh">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-github-still.svg">
+    <img src="assets/calendar-github.svg" width="100%" alt="Lịch đóng góp GitHub trong một năm qua, màu xanh">
   </picture>
 </a></p>
 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
-    <img src="assets/claude-code.svg" width="100%" alt="Lịch hoạt động với Claude Code trong một năm qua, màu cam">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-claude-still.svg">
+    <img src="assets/calendar-claude.svg" width="100%" alt="Lịch hoạt động với Claude Code trong một năm qua, màu cam">
   </picture>
 </a></p>
 
