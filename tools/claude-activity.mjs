@@ -29,9 +29,10 @@ const COMMAND = 'node "$HOME/.claude/hooks/claude-activity.mjs" --hook';
 const day = (time = Date.now()) => new Date(new Date(time).getTime() + 7 * 36e5).toISOString().slice(0, 10); // Vietnam time
 const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
 function writeJson(file, value) {
-  const temp = `${file}.${process.pid}.tmp`;
+  const target = fs.existsSync(file) ? fs.realpathSync(file) : file; // write through symlinks used by config sync
+  const temp = `${target}.${process.pid}.tmp`;
   fs.writeFileSync(temp, JSON.stringify(value, null, 2) + '\n');
-  fs.renameSync(temp, file);
+  fs.renameSync(temp, target);
 }
 const load = () => readJson(STATE, { machine: randomBytes(3).toString('hex'), days: {}, sent: '', sentAt: 0 });
 
