@@ -29,7 +29,7 @@ Phòng thử đồ ảo. Nhập số đo, mặc đồ cho ma-nơ-canh 3D, và đ
 
 **Công nghệ:** React, TypeScript, Three.js, Tailwind CSS, Firebase, Express, Gemini API
 
-**[Mở trang web](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Mã nguồn](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Kiến trúc](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
+**[Mở trang web](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Mã nguồn](https://github.com/TreConTapViet/ENIAC) &nbsp;·&nbsp; [Kiến trúc](https://github.com/TreConTapViet/ENIAC/blob/HEAD/architecture/kien-truc.md)
 
 ### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
 
@@ -52,20 +52,20 @@ Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="Đóng góp GitHub là các ký tự xanh bay quanh hố đen, bên cạnh là những ngày nhiều nhất">
+    <img src="assets/contributions.svg" width="100%" alt="Lịch đóng góp GitHub trong một năm qua, màu xanh">
   </picture>
 </a></p>
 
-<p><a href="https://trecontapviet.github.io/TreConTapViet/#claude">
+<p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
-    <img src="assets/claude-code.svg" width="100%" alt="Hoạt động với Claude Code là các ký tự cam bay quanh hố đen, bên cạnh là những ngày nhiều nhất">
+    <img src="assets/claude-code.svg" width="100%" alt="Lịch hoạt động với Claude Code trong một năm qua, màu cam">
   </picture>
 </a></p>
 
-Mỗi ký tự là một đóng góp, quỹ đạo gần tâm nhất là ngày hoạt động mới nhất. Cả hai hình cập nhật liên tục khi mình làm việc, và phát sáng khi mình vượt kỷ lục ngày. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày.
+Cả hai bảng tự cập nhật khi mình làm việc, và ngày kỷ lục sẽ phát sáng. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày.
 
-**[Đội ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
+**[Đội ENIAC](https://github.com/TreConTapViet/ENIAC/commits)**, Smart Wardrobe
 
 - [Bộ tài liệu kiến trúc](https://github.com/TreConTapViet/ENIAC/commit/8c51b3d8937d6b9ef77fb8103599783c3a786dd7): sơ đồ C4 và UML, mô hình phân quyền, 6 quyết định kiến trúc (ADR)
 - [Tài khoản khách](https://github.com/TreConTapViet/ENIAC/commit/0da6e98fc891947bf83a0fab7bdd67efc1e25b80) nâng cấp thành tài khoản thật mà không mất dữ liệu, lưu trên máy trước rồi mới đồng bộ Firestore

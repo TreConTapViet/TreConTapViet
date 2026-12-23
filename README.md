@@ -29,7 +29,7 @@ A virtual fitting room. Enter your measurements, dress a 3D mannequin, and let a
 
 **Stack:** React, TypeScript, Three.js, Tailwind CSS, Firebase, Express, Gemini API
 
-**[Visit website](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Source code](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Architecture](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
+**[Visit website](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Source code](https://github.com/TreConTapViet/ENIAC) &nbsp;·&nbsp; [Architecture](https://github.com/TreConTapViet/ENIAC/blob/HEAD/architecture/kien-truc.md)
 
 ### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
 
@@ -52,20 +52,20 @@ A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no co
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="GitHub contributions as green characters orbiting a black hole, with my busiest days">
+    <img src="assets/contributions.svg" width="100%" alt="Calendar of my GitHub contributions in the last year, in green">
   </picture>
 </a></p>
 
-<p><a href="https://trecontapviet.github.io/TreConTapViet/#claude">
+<p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
-    <img src="assets/claude-code.svg" width="100%" alt="My work with Claude Code as orange characters orbiting a black hole, with my busiest days">
+    <img src="assets/claude-code.svg" width="100%" alt="Calendar of my work with Claude Code in the last year, in orange">
   </picture>
 </a></p>
 
-Every character is one contribution, and the closest orbit is my latest active day. Both systems keep updating as I work, and glow when I beat my best day. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to explore each day.
+Both calendars update by themselves as I work, and my best day glows when I break a record. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to see each day.
 
-**[Team ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
+**[Team ENIAC](https://github.com/TreConTapViet/ENIAC/commits)**, Smart Wardrobe
 
 - [System architecture documents](https://github.com/TreConTapViet/ENIAC/commit/8c51b3d8937d6b9ef77fb8103599783c3a786dd7): C4 and UML diagrams, a permission model and 6 decision records
 - [Guest accounts](https://github.com/TreConTapViet/ENIAC/commit/0da6e98fc891947bf83a0fab7bdd67efc1e25b80) that upgrade to full accounts without losing data, saved locally first and then synced to Firestore

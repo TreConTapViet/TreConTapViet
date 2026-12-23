@@ -1,8 +1,8 @@
-name: Update contribution orbits
+name: Update contributions
 
 on:
   schedule:
-    - cron: "23 * * * *" # every hour
+    - cron: "7,22,37,52 * * * *" # every 15 minutes
   workflow_dispatch: # run now: gh workflow run contributions.yml -R TreConTapViet/TreConTapViet
     inputs: # filled in by tools/claude-activity.mjs
       machine:
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/orbit.py "${{ github.repository_owner }}"
+      - run: python3 .github/scripts/contributions.py "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MACHINE: ${{ inputs.machine }}
@@ -36,6 +36,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update contribution orbits"
+          git commit -m "chore: update contributions"
           git pull --rebase --quiet
           git push

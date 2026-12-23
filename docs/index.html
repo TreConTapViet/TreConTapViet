@@ -1,114 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>nmzint · contribution orbits</title>
-<meta name="description" content="Trần Nhật Minh's GitHub contributions and Claude Code activity as characters orbiting a black hole.">
+<title>Trần Nhật Minh · contributions</title>
+<meta name="description" content="Trần Nhật Minh's GitHub contributions and Claude Code activity, day by day.">
 <style>
-:root{color-scheme:dark;--bg:#040304;--ink:#f4efe6;--dim:#a39a8d;--hot:#ffb066}
+:root{color-scheme:dark;--ink:#f0f6fc;--dim:#8b949e;--line:#30363d;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:600 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;display:grid;grid-template-rows:1fr auto}
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:center;gap:32px;width:min(1180px,100%);margin:auto;padding:24px}
-svg{width:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}svg:active{cursor:grabbing}
-.orbit{cursor:pointer;transition:opacity .25s}.orbit .hit{fill:none;stroke:transparent;stroke-width:12}.orbit .line{fill:none;stroke-opacity:.16;transition:stroke-opacity .25s}
-.busy .orbit:not(.on){opacity:.14}.orbit.on .line{stroke-opacity:.75}
-h1{font-size:15px;margin:0;color:var(--dim)}#n{font-size:clamp(56px,9vw,88px);line-height:1;margin:4px 0}#what{color:var(--dim);min-height:3em;margin:0 0 16px}
-#news{margin:16px 0 0;color:var(--dim)}#news.hot{color:var(--hot)}.record #glow{animation:pulse 3.6s cubic-bezier(.4,0,.2,1) infinite}@keyframes pulse{50%{transform:scale(1.65)}}@media(prefers-reduced-motion:reduce){.record #glow{animation:none;transform:scale(1.4)}}
-#tabs{display:flex;gap:4px;margin:12px 0 20px -12px}#tabs button{background:none;border:0;border-radius:6px;min-height:36px;padding:0 12px;color:var(--dim);cursor:pointer;transition:background .2s,color .2s}#tabs button:hover{color:var(--ink)}#tabs [aria-pressed=true]{background:#ffffff14;color:var(--ink)}
-ul{list-style:none;margin:0;padding:0}button,a{font:inherit;color:inherit}
-li button{display:grid;grid-template-columns:4.5em 1fr 2em;gap:8px;width:100%;min-height:36px;align-items:center;background:none;border:0;border-radius:6px;padding:0 8px;margin-left:-8px;text-align:left;cursor:pointer;transition:background .2s}
-li button:hover,li button.on{background:#ffffff12}li span:first-child{color:var(--dim)}li span:nth-child(2){color:var(--hot);overflow:hidden;white-space:nowrap}li span:last-child{text-align:right}
-:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:16px 24px;color:var(--dim)}footer button{background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}footer a{color:var(--ink)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}}
+body{margin:0;min-height:100dvh;background:#0d1117;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,900px);place-content:center;gap:24px;padding:40px 16px}
+section{min-width:0}
+h1{font-size:24px;font-weight:600;margin:0}header p,footer{color:var(--dim);margin:4px 0 0}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--ink)}
+section{border:1px solid var(--line);border-radius:10px;padding:20px 20px 16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+h2{font-size:16px;font-weight:600;margin:0;font-variant-numeric:tabular-nums}.news{color:var(--dim)}.news.hot{color:var(--c4)}
+.scroll{overflow-x:auto;padding:6px 6px 8px;margin:-6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grid{display:grid;grid-template:16px repeat(7,1fr)/30px repeat(53,minmax(11px,1fr));gap:3px;min-width:772px;font-size:11px;color:var(--dim)}
+.grid span{white-space:nowrap;line-height:14px}
+.day{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:2.5px;background:var(--c0);animation:in .5s var(--ease) both;animation-delay:calc(var(--w)*9ms);transition:transform .18s var(--ease),box-shadow .18s;cursor:default}
+.day:hover,.day:focus-visible{transform:scale(1.45);box-shadow:0 0 0 1px #ffffff40;outline:0;position:relative;z-index:1}
+.day:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.l1{background:var(--c1)}.l2{background:var(--c2)}.l3{background:var(--c3)}.l4{background:var(--c4)}
+.best{box-shadow:0 0 8px var(--c4)}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;color:var(--dim);font-size:12px;margin-top:10px}
+.legend{display:flex;align-items:center;gap:3px}.legend i{width:11px;height:11px;border-radius:2.5px}.legend i:first-of-type{margin-left:5px}.legend i:last-of-type{margin-right:5px}
+#github{--c0:#161b22;--c1:#0e4429;--c2:#006d32;--c3:#26a641;--c4:#39d353}
+#claude{--c0:#161b22;--c1:#4a2413;--c2:#8a4120;--c3:#cf6a35;--c4:#ff9a5c}
+#tip{position:fixed;left:0;top:0;z-index:9;pointer-events:none;background:#3d444d;color:#fff;border-radius:6px;padding:5px 10px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+@keyframes in{from{opacity:0;transform:scale(.4)}}
+@media(prefers-reduced-motion:reduce){.day{animation:none;transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <svg viewBox="-260 -190 520 380" role="img" aria-label="Contributions orbiting a black hole. The list beside it has the same data."><defs><radialGradient id="g"><stop offset=".45" stop-color="var(--hot)" stop-opacity=".55"/><stop offset="1" stop-color="var(--hot)" stop-opacity="0"/></radialGradient></defs><g id="sky"></g></svg>
-  <section aria-live="polite"><h1>Trần Nhật Minh</h1><div id="tabs" role="group" aria-label="Choose what to show"><button type="button" data-view="github" aria-pressed="true">GitHub</button><button type="button" data-view="claude" aria-pressed="false">Claude Code</button></div><div id="n">…</div><p id="what">Loading</p><ul id="days"></ul><p id="news"></p></section>
-</main>
-<footer><button id="pause" type="button">Pause</button><span>Drag to tilt. Newest days orbit closest.</span><a href="https://github.com/TreConTapViet">Back to GitHub</a></footer>
+<header><h1>Trần Nhật Minh</h1><p>Hover, tap or use the arrow keys to see any day.</p></header>
+<main style="display:contents"><section id="github" aria-label="GitHub contributions"></section><section id="claude" aria-label="Claude Code activity"></section></main>
+<footer><a href="https://github.com/TreConTapViet">Back to GitHub</a></footer>
+<div id="tip" role="status"></div>
 <script>
-const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
-const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
-const palettes={github:[[236,255,239],[86,211,100],[24,104,48]],claude:[[255,246,228],[255,168,84],[150,66,28]]};
-const mix=(t,p=palettes[view])=>{const [a,b,k]=t<.5?[p[0],p[1],t*2]:[p[1],p[2],t*2-1];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k))})`};
-const name=d=>new Date(d+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric'});
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let view='github',data={},counts={},unit='contribution',tail='',orbits=[],flat=.36,time=0,last=0,paused=calm,picked=null,total=0;
+const WEEKS=53, DAY=864e5, tip=document.getElementById('tip');
+const today=new Date(Date.now()+7*36e5).toISOString().slice(0,10); // Vietnam time
+const date=day=>new Date(day+'T00:00Z'), iso=time=>new Date(time).toISOString().slice(0,10);
+const format=(day,options)=>date(day).toLocaleDateString('en-US',{timeZone:'UTC',...options});
+const short=day=>format(day,{month:'short',day:'numeric'});
+const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
+const sum=counts=>Object.values(counts).reduce((a,n)=>a+n,0);
+const make=(tag,props={},parent)=>{const node=Object.assign(document.createElement(tag),props);parent?.append(node);return node};
 
-function show(day,keep){
-  const o=orbits.find(o=>o.day===day);
-  if(keep)picked=picked===day?null:day;
-  const target=o&&(!keep||picked)?o:orbits.find(o=>o.day===picked);
-  $('sky').classList.toggle('busy',!!target);
-  for(const x of orbits){x.group.classList.toggle('on',x===target);x.row?.classList.toggle('on',x===target)}
-  $('n').textContent=target?target.count:total;
-  const n=target?target.count:total;
-  $('what').textContent=`${unit}${n===1?'':'s'} ${target?'on '+name(target.day):tail}`;
+function news(counts){
+  const days=Object.entries(counts), top=Math.max(0,...days.map(d=>d[1]));
+  if(!top)return['',false];
+  const best=days.filter(d=>d[1]===top).map(d=>d[0]).sort()[0], before=Math.max(0,...days.filter(d=>d[0]<best).map(d=>d[1]));
+  return before&&date(today)-date(best)<7*DAY?[`New record: ${top} on ${short(best)}, was ${before}`,true]:[`Record to beat: ${top} on ${short(best)}`,false];
 }
-function place(){
-  for(const o of orbits){
-    const ry=o.r*flat;for(const l of o.lines)l.setAttribute('ry',ry);
-    o.chars.forEach((c,i)=>{
-      const a=o.phase+i/o.chars.length*2*Math.PI-time/o.speed*2*Math.PI, x=o.r*Math.cos(a), y=ry*Math.sin(a);
-      c.setAttribute('x',x);c.setAttribute('y',y+4.5);
-      c.setAttribute('opacity',y<0&&Math.hypot(x,y)<30?0:.64+.36*Math.sin(a));
-    });
+
+function calendar(id,counts,title,note,describe){
+  const root=document.getElementById(id), [text,fresh]=news(counts), top=Math.max(1,...Object.values(counts));
+  root.replaceChildren();
+  const head=make('div',{className:'top'},root);make('h2',{textContent:title},head);make('span',{className:'news'+(fresh?' hot':''),textContent:text},head);
+  const scroll=make('div',{className:'scroll'},root), grid=make('div',{className:'grid'},scroll);
+  for(const [row,name] of [[1,'Mon'],[3,'Wed'],[5,'Fri']])make('span',{textContent:name},grid).style.gridArea=`${row+2}/1`;
+  const start=+date(today)-(date(today).getUTCDay()+7*(WEEKS-1))*DAY, cells=[];let month='',lastWeek=-9;
+  for(let i=0;start+i*DAY<=+date(today);i++){
+    const day=iso(start+i*DAY), n=counts[day]||0, week=Math.floor(i/7), m=day.slice(0,7);
+    if(i%7===0&&m!==month){ // skip a first month that is only a sliver
+      const next=iso(start+(i+14)*DAY).slice(0,7);
+      if((i>0||next===m)&&week-lastWeek>2&&week<WEEKS-1){make('span',{textContent:format(day,{month:'short'})},grid).style.gridArea=`1/${week+2}`;lastWeek=week}
+      month=m;
+    }
+    const cell=make('button',{type:'button',tabIndex:-1,className:'day'+(n?` l${Math.ceil(4*Math.sqrt(n/top))}`:'')+(fresh&&n===top?' best':'')},grid);
+    cell.style.gridArea=`${i%7+2}/${week+2}`;cell.style.setProperty('--w',week);
+    cell.dataset.tip=describe(day,n);cell.setAttribute('aria-label',cell.dataset.tip);cells.push(cell);
   }
-}
-function tick(now){const step=Math.min(.05,(now-last)/1000);last=now;if(!paused){time+=step;place()}requestAnimationFrame(tick)}
-
-function render(next){
-  view=next;picked=null;
-  document.documentElement.style.setProperty('--hot',mix(.5));
-  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===view);
-  const commits=data.claude||{}, prompts={}, yearAgo=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
-  for(const days of Object.values(data.prompts||{}))for(const [d,n] of Object.entries(days))if(d>=yearAgo&&n)prompts[d]=(prompts[d]||0)+n;
-  const typed=Object.keys(prompts).length>0, sum=o=>Object.values(o).reduce((a,n)=>a+n,0);
-  if(view==='github'){counts=data.github||{};unit='contribution';tail='on GitHub in the past year'}
-  else if(typed){counts=prompts;unit='prompt';tail=`with Claude Code, and ${sum(commits)} commits together`}
-  else{counts=commits;unit='commit';tail='made with Claude Code'}
-  const all=Object.entries(counts), sky=$('sky');total=sum(counts);
-  sky.replaceChildren();$('days').replaceChildren();sky.setAttribute('transform','rotate(-13)');
-  el('circle',{id:'glow',r:66,fill:'url(#g)'},sky);el('circle',{r:27,fill:'#000',stroke:mix(.12),'stroke-width':1.5},sky);
-  const recent=[...all].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,10);
-  orbits=recent.map(([day,count],i)=>{
-    const at=i/Math.max(1,recent.length-1), r=52+at*190, tone=mix(at), group=el('g',{class:'orbit','text-anchor':'middle'},sky);
-    const lines=[el('ellipse',{rx:r,class:'line',stroke:tone},group),el('ellipse',{rx:r,class:'hit'},group)];
-    const chars=Array.from({length:Math.min(count,28)},(_,k)=>{const c=el('text',{fill:tone,'font-size':15},group);c.textContent='#@%*+'[(k*7+i*3)%5];return c});
-    group.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&show(day));group.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&show(null));group.addEventListener('click',()=>show(day,true));
-    return{day,count,r,group,lines,chars,phase:i*2.4,speed:11*(r/52)**1.1};
+  cells.at(-1).tabIndex=0;
+  grid.addEventListener('keydown',e=>{
+    const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key], next=cells[cells.indexOf(e.target)+step];
+    if(step)e.preventDefault();
+    if(next){e.target.tabIndex=-1;next.tabIndex=0;next.focus()}
   });
-  const rows=[...orbits].sort((a,b)=>b.count-a.count).slice(0,6);
-  for(const o of rows){
-    const li=document.createElement('li'), b=document.createElement('button');b.type='button';
-    for(const t of[name(o.day),'#'.repeat(Math.max(1,Math.round(o.count/rows[0].count*17))),o.count]){const s=document.createElement('span');s.textContent=t;b.append(s)}
-    b.children[1].setAttribute('aria-hidden','true');
-    b.onclick=()=>show(o.day,true);b.onpointerenter=e=>e.pointerType==='mouse'&&show(o.day);b.onpointerleave=e=>e.pointerType==='mouse'&&show(null);
-    o.row=b;li.append(b);$('days').append(li);
-  }
-  const most=Math.max(0,...all.map(d=>d[1])), best=all.filter(d=>d[1]===most).map(d=>d[0]).sort()[0], before=Math.max(0,...all.filter(d=>d[0]<best).map(d=>d[1]));
-  const fresh=before>0&&Date.now()-new Date(best+'T00:00')<7*864e5;
-  $('news').textContent=!best?'':fresh?`New record: ${most} on ${name(best)}, was ${before}`:`Record to beat: ${most} on ${name(best)}`;
-  $('news').classList.toggle('hot',fresh);sky.classList.toggle('record',fresh);
-  show(null);place();
+  const foot=make('div',{className:'bottom'},root);make('span',{textContent:note},foot);
+  const legend=make('span',{className:'legend'},foot);legend.append('Less');for(let i=0;i<5;i++)make('i',{},legend).style.background=`var(--c${i})`;legend.append('More');
+  scroll.scrollLeft=scroll.scrollWidth;
 }
-$('tabs').addEventListener('click',e=>{const next=e.target.closest('[data-view]')?.dataset.view;if(next){render(next);history.replaceState(null,'','#'+next)}});
 
-// The repository copy is refreshed every hour; the copy next to this page is the fallback.
+function show(cell){
+  if(!cell){tip.classList.remove('on');return}
+  tip.textContent=cell.dataset.tip;
+  const box=cell.getBoundingClientRect(), x=box.left+box.width/2-tip.offsetWidth/2;
+  tip.style.transform=`translate(${Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x))}px,${box.top-tip.offsetHeight-10}px)`;
+  tip.classList.add('on');
+}
+const over=e=>show(e.target.closest?.('.day'));
+for(const name of ['pointerover','focusin','click'])document.addEventListener(name,over);
+document.addEventListener('focusout',()=>show(null));addEventListener('scroll',()=>show(null),true);
+
+function render(data){
+  const github=data.github||{}, commits=data.claude||{}, prompts={}, claude={}, yearAgo=iso(+date(today)-365*DAY);
+  for(const days of Object.values(data.prompts||{}))for(const [day,n] of Object.entries(days))if(day>=yearAgo&&n)prompts[day]=(prompts[day]||0)+n;
+  for(const source of [commits,prompts])for(const [day,n] of Object.entries(source))claude[day]=(claude[day]||0)+n;
+  const on=day=>format(day,{weekday:'short',month:'long',day:'numeric'});
+  calendar('github',github,`${plural(sum(github),'contribution')} on GitHub in the last year`,plural(Object.keys(github).length,'active day'),
+    (day,n)=>`${n?plural(n,'contribution'):'No contributions'} on ${on(day)}`);
+  const split=[plural(sum(commits),'commit')].concat(sum(prompts)?plural(sum(prompts),'prompt'):[]).join(' and ');
+  calendar('claude',claude,`${plural(sum(claude),'contribution')} with Claude Code in the last year`,`${plural(Object.keys(claude).length,'active day')}, ${split}`,
+    (day,n)=>`${[commits[day]&&plural(commits[day],'commit'),prompts[day]&&plural(prompts[day],'prompt')].filter(Boolean).join(' and ')||'Nothing'} with Claude Code on ${on(day)}`);
+}
+
+// The repository copy is the newest; the copy next to this page is the fallback. Refresh while the page stays open.
 const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-load('https://raw.githubusercontent.com/TreConTapViet/TreConTapViet/main/docs/contributions.json').catch(()=>load('contributions.json'))
-  .then(json=>{data=json;render(location.hash==='#claude'?'claude':'github');requestAnimationFrame(tick)})
-  .catch(()=>{$('n').textContent='—';$('what').textContent='Could not load the data. Reload to try again.'});
-
-let from=null;const svg=document.querySelector('svg');
-svg.addEventListener('pointerdown',e=>from=[e.clientY,flat]);
-addEventListener('pointermove',e=>{if(from){flat=Math.min(.95,Math.max(.12,from[1]+(e.clientY-from[0])/300));place()}});
-addEventListener('pointerup',()=>from=null);addEventListener('pointercancel',()=>from=null);
-const label=()=>$('pause').textContent=paused?'Play':'Pause';$('pause').onclick=()=>{paused=!paused;label()};label();
+let last='';
+const refresh=()=>load('https://raw.githubusercontent.com/TreConTapViet/TreConTapViet/main/docs/contributions.json').catch(()=>load('contributions.json'))
+  .then(data=>{const next=JSON.stringify(data);if(next!==last){last=next;render(data)}})
+  .catch(()=>{if(!last)document.querySelector('header p').textContent='Could not load the data. Reload to try again.'});
+refresh();setInterval(()=>document.hidden||refresh(),5*60*1000);
 </script>
 </body>
 </html>
