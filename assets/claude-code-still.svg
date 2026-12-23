@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" xml:space="preserve">
+<title>24 commits with Claude Code, drawn as characters orbiting a black hole</title>
+<style>.ink{fill:#f4efe6}.dim{fill:#a39a8d}.hot{fill:#ffa854}.big{font-size:52px;fill:#fff}.in{animation:in .7s cubic-bezier(.2,.7,.2,1) both}@keyframes in{from{opacity:.35;transform:translateX(-8px)}}</style>
+<defs><radialGradient id="g"><stop offset=".45" stop-color="#ffa854" stop-opacity=".55"/><stop offset="1" stop-color="#ffa854" stop-opacity="0"/></radialGradient></defs>
+<rect width="760" height="320" rx="6" fill="#040304"/>
+<g transform="translate(215 160) rotate(-13)" text-anchor="middle"><path d="M-50.0 0A50.0 18.0 0 0 0 50.0 0A50.0 18.0 0 0 0 -50.0 0" fill="none" stroke="#fff6e4" stroke-opacity=".13"/><path d="M-86.2 0A86.2 31.0 0 0 0 86.2 0A86.2 31.0 0 0 0 -86.2 0" fill="none" stroke="#ffcf9c" stroke-opacity=".13"/><path d="M-122.5 0A122.5 44.1 0 0 0 122.5 0A122.5 44.1 0 0 0 -122.5 0" fill="none" stroke="#ffa854" stroke-opacity=".13"/><path d="M-158.8 0A158.8 57.1 0 0 0 158.8 0A158.8 57.1 0 0 0 -158.8 0" fill="none" stroke="#ca7538" stroke-opacity=".13"/><path d="M-195.0 0A195.0 70.2 0 0 0 195.0 0A195.0 70.2 0 0 0 -195.0 0" fill="none" stroke="#96421c" stroke-opacity=".13"/><circle r="62" fill="url(#g)"></circle><circle r="27" fill="#000" stroke="#ffe3c1" stroke-width="1.5"/>
+<text x="22.4" y="20.6" fill="#fff6e4" opacity="0.96">@</text>
+<text x="27.5" y="-10.5" fill="#fff6e4" opacity="0.34">*</text>
+<text x="-49.9" y="3.4" fill="#fff6e4" opacity="0.62">#</text>
+<text x="-77.5" y="18.1" fill="#ffcf9c" opacity="0.80">+</text>
+<text x="77.5" y="-9.1" fill="#ffcf9c" opacity="0.48">#</text>
+<text x="81.4" y="37.5" fill="#ffa854" opacity="0.91">#</text>
+<text x="116.3" y="18.4" fill="#ffa854" opacity="0.75">+</text>
+<text x="120.0" y="-4.4" fill="#ffa854" opacity="0.57">@</text>
+<text x="91.5" y="-24.8" fill="#ffa854" opacity="0.40">#</text>
+<text x="38.6" y="-37.4" fill="#ffa854" opacity="0.30">#</text>
+<text x="-24.7" y="-38.7" fill="#ffa854" opacity="0.29">*</text>
+<text x="-81.4" y="-28.5" fill="#ffa854" opacity="0.37">*</text>
+<text x="-116.3" y="-9.4" fill="#ffa854" opacity="0.53">#</text>
+<text x="-120.0" y="13.4" fill="#ffa854" opacity="0.71">@</text>
+<text x="-91.5" y="33.8" fill="#ffa854" opacity="0.88">#</text>
+<text x="-38.6" y="46.4" fill="#ffa854" opacity="0.98">+</text>
+<text x="24.7" y="47.7" fill="#ffa854" opacity="0.99">*</text>
+<text x="-147.9" y="25.2" fill="#ca7538" opacity="0.77">+</text>
+<text x="9.1" y="61.6" fill="#ca7538" opacity="1.00">#</text>
+<text x="153.5" y="19.0" fill="#ca7538" opacity="0.73">@</text>
+<text x="85.8" y="-43.6" fill="#ca7538" opacity="0.34">+</text>
+<text x="-100.5" y="-39.7" fill="#ca7538" opacity="0.36">#</text>
+<text x="172.6" y="-28.2" fill="#96421c" opacity="0.47">*</text>
+<text x="-172.6" y="37.2" fill="#96421c" opacity="0.81">#</text>
+</g>
+<text x="440" y="76" class="big">24</text><text x="518" y="58" class="ink">commits</text><text x="518" y="76" class="dim">with Claude Code</text>
+<text x="440" y="108" class="dim">5 active days</text>
+<text x="440" y="143" class="dim">Busiest days</text>
+<g transform="translate(440 170)"><g><text class="dim">Nov  8</text><text x="64" fill="#fff6e4">#################</text><text x="294" text-anchor="end" class="ink">12</text></g></g>
+<g transform="translate(440 193)"><g><text class="dim">Nov  7</text><text x="64" fill="#ffddb6">#######</text><text x="294" text-anchor="end" class="ink">5</text></g></g>
+<g transform="translate(440 216)"><g><text class="dim">Dec 23</text><text x="64" fill="#ffc488">####</text><text x="294" text-anchor="end" class="ink">3</text></g></g>
+<g transform="translate(440 239)"><g><text class="dim">Nov  5</text><text x="64" fill="#ffab5a">###</text><text x="294" text-anchor="end" class="ink">2</text></g></g>
+<g transform="translate(440 262)"><g><text class="dim">Nov 10</text><text x="64" fill="#e28b44">###</text><text x="294" text-anchor="end" class="ink">2</text></g></g>
+<text x="440" y="292" class="dim">Record to beat: 12 on Nov 8</text>
+</svg>

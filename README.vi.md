@@ -52,11 +52,18 @@ Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không 
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="Đóng góp GitHub của mình dưới dạng ký tự bay quanh hố đen, bên cạnh là các ngày hoạt động nhiều nhất">
+    <img src="assets/contributions.svg" width="100%" alt="Đóng góp GitHub là các ký tự xanh bay quanh hố đen, bên cạnh là những ngày nhiều nhất">
   </picture>
 </a></p>
 
-Mỗi ký tự là một đóng góp trên GitHub, quỹ đạo gần tâm nhất là ngày hoạt động mới nhất. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày. Hình tự cập nhật mỗi giờ và phát sáng khi mình vượt kỷ lục ngày.
+<p><a href="https://trecontapviet.github.io/TreConTapViet/#claude">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
+    <img src="assets/claude-code.svg" width="100%" alt="Hoạt động với Claude Code là các ký tự cam bay quanh hố đen, bên cạnh là những ngày nhiều nhất">
+  </picture>
+</a></p>
+
+Mỗi ký tự là một đóng góp, quỹ đạo gần tâm nhất là ngày hoạt động mới nhất. Cả hai hình cập nhật liên tục khi mình làm việc, và phát sáng khi mình vượt kỷ lục ngày. [Mở bản tương tác](https://trecontapviet.github.io/TreConTapViet/) để xem từng ngày.
 
 **[Đội ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
 

@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "23 * * * *" # every hour
   workflow_dispatch: # run now: gh workflow run contributions.yml -R TreConTapViet/TreConTapViet
+    inputs: # filled in by tools/claude-activity.mjs
+      machine:
+        description: Anonymous id of the computer
+        required: false
+      usage:
+        description: Claude Code prompts per day, such as 2026-12-23=12
+        required: false
   push:
     branches: [main]
     paths: [".github/**"]
@@ -21,6 +28,8 @@ jobs:
       - run: python3 .github/scripts/orbit.py "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MACHINE: ${{ inputs.machine }}
+          USAGE: ${{ inputs.usage }}
       - name: Commit if something changed
         run: |
           git add assets docs

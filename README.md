@@ -52,11 +52,18 @@ A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no co
 <p><a href="https://trecontapviet.github.io/TreConTapViet/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/contributions-still.svg">
-    <img src="assets/contributions.svg" width="100%" alt="My GitHub contributions as characters orbiting a black hole, next to a list of my busiest days">
+    <img src="assets/contributions.svg" width="100%" alt="GitHub contributions as green characters orbiting a black hole, with my busiest days">
   </picture>
 </a></p>
 
-Every character is one GitHub contribution, and the closest orbit is my latest active day. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to explore each day. It updates every hour and glows when I beat my best day.
+<p><a href="https://trecontapviet.github.io/TreConTapViet/#claude">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/claude-code-still.svg">
+    <img src="assets/claude-code.svg" width="100%" alt="My work with Claude Code as orange characters orbiting a black hole, with my busiest days">
+  </picture>
+</a></p>
+
+Every character is one contribution, and the closest orbit is my latest active day. Both systems keep updating as I work, and glow when I beat my best day. [Open the interactive version](https://trecontapviet.github.io/TreConTapViet/) to explore each day.
 
 **[Team ENIAC](https://github.com/TreConTapViet/ENIAC/commits/main)**, Smart Wardrobe
 
