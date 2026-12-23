@@ -46,10 +46,15 @@ def fetch_claude(login, since):
     """Count the owner's commits co-authored with Claude, across their public repositories."""
     seen, counts = set(), {}
     for repo in call(f"users/{login}/repos?per_page=100&type=owner"):
-        if repo["fork"] or repo["size"] == 0:
+        if repo["fork"]:
             continue
         for page in range(1, 11):
-            commits = call(f"repos/{repo['full_name']}/commits?author={login}&since={since}T00:00:00Z&per_page=100&page={page}")
+            try:
+                commits = call(f"repos/{repo['full_name']}/commits?author={login}&since={since}T00:00:00Z&per_page=100&page={page}")
+            except urllib.error.HTTPError as error:
+                if error.code == 409:  # the repository is still empty
+                    break
+                raise
             for c in commits:
                 if c["sha"] in seen or not CLAUDE.search(c["commit"]["message"]):
                     continue
