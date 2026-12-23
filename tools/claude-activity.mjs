@@ -37,7 +37,7 @@ function writeJson(file, value) {
 const load = () => readJson(STATE, { machine: randomBytes(3).toString('hex'), days: {}, sent: '', sentAt: 0 });
 
 function sync(state, force) {
-  const usage = Object.entries(state.days).sort().slice(-60).map(([d, n]) => `${d}=${n}`).join(',');
+  const usage = Object.entries(state.days).sort().slice(-366).map(([d, n]) => `${d}=${n}`).join(',');
   if (!usage || (!force && (usage === state.sent || Date.now() - state.sentAt < EVERY))) return null;
   state.sentAt = Date.now(); // also throttles retries while offline
   writeJson(STATE, state);
@@ -47,7 +47,7 @@ function sync(state, force) {
   return (run.error?.code === 'ENOENT' ? 'GitHub CLI (gh) is not installed.' : (run.stderr || String(run.error || 'unknown error')).trim());
 }
 
-/** Count prompts already in local transcripts. They are read on this computer and never sent. */
+/** Count earlier prompts from the prompt history and the transcripts. They are read on this computer and never sent. */
 function history() {
   const days = {}, root = path.join(CLAUDE, 'projects');
   const files = fs.existsSync(root) ? fs.readdirSync(root, { recursive: true }).map(String).filter((f) => f.endsWith('.jsonl')) : [];
@@ -62,6 +62,15 @@ function history() {
       const d = day(entry.timestamp); days[d] = (days[d] || 0) + 1;
     }
   }
+  // history.jsonl keeps typed prompts for good, transcripts are deleted after a month: use whichever saw more that day
+  const typed = {}, log = path.join(CLAUDE, 'history.jsonl');
+  for (const line of fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n') : []) {
+    let entry; try { entry = JSON.parse(line); } catch { continue; }
+    const time = new Date(entry?.timestamp ?? NaN);
+    if (isNaN(time) || !entry.display || /^\s*[/!]/.test(entry.display)) continue;
+    const d = day(time); typed[d] = (typed[d] || 0) + 1;
+  }
+  for (const [d, n] of Object.entries(typed)) days[d] = Math.max(days[d] || 0, n);
   return days;
 }
 

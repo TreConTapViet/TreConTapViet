@@ -23,6 +23,8 @@ WEEKS, CELL, STEP, LEFT, TOP, W, H = 53, 10, 13, 50, 72, 760, 204
 SWEEP = 7  # seconds for one pass of light across the year
 GREEN = ("#161b22", "#0e4429", "#006d32", "#26a641", "#39d353")
 ORANGE = ("#161b22", "#4a2413", "#8a4120", "#cf6a35", "#ff9a5c")
+NAMES = {"Trần Nhật Minh", "nhatzmynh"}
+PRIVATE = {"2026-12-05": 11}  # commits with Claude in a private repository, which the workflow token cannot read
 CLAUDE = re.compile(r"^co-authored-by:.*(claude|anthropic)", re.I | re.M)
 QUERY = """query($login:String!){user(login:$login){createdAt contributionsCollection{
 contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
@@ -43,27 +45,39 @@ def fetch_github(login):
     return {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"] if d["contributionCount"]}
 
 
+def pages(url):
+    for page in range(1, 11):
+        try:
+            batch = call(f"{url}&per_page=100&page={page}")
+        except urllib.error.HTTPError as error:
+            if error.code == 409:  # the repository is still empty
+                return
+            raise
+        yield from batch
+        if len(batch) < 100:
+            return
+
+
 def fetch_claude(login, since):
-    """Count the owner's commits co-authored with Claude, across their public repositories."""
-    seen, counts = set(), {}
-    for repo in call(f"users/{login}/repos?per_page=100&type=owner"):
+    """Count the owner's commits co-authored with Claude, on every branch of their public repositories.
+
+    Some commits were made with an unlinked computer e-mail, so the author name counts too. A commit that was
+    rebased or cherry-picked onto another branch keeps its date and title, and is counted once.
+    """
+    seen, counts = set(), dict(PRIVATE)
+    for repo in pages(f"users/{login}/repos?type=owner"):
         if repo["fork"]:
             continue
-        for page in range(1, 11):
-            try:
-                commits = call(f"repos/{repo['full_name']}/commits?author={login}&since={since}T00:00:00Z&per_page=100&page={page}")
-            except urllib.error.HTTPError as error:
-                if error.code == 409:  # the repository is still empty
-                    break
-                raise
-            for c in commits:
-                if c["sha"] in seen or not CLAUDE.search(c["commit"]["message"]):
+        for branch in pages(f"repos/{repo['full_name']}/branches?"):
+            for c in pages(f"repos/{repo['full_name']}/commits?sha={branch['commit']['sha']}&since={since}T00:00:00Z"):
+                author, message = c["commit"]["author"], c["commit"]["message"]
+                key = author["date"], message.split("\n")[0]
+                mine = (c["author"] or {}).get("login") == login or author["name"] in NAMES
+                if not mine or key in seen or not CLAUDE.search(message):
                     continue
-                seen.add(c["sha"])
-                day = dt.datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00")).astimezone(VIETNAM).date().isoformat()
+                seen.add(key)
+                day = dt.datetime.fromisoformat(author["date"].replace("Z", "+00:00")).astimezone(VIETNAM).date().isoformat()
                 counts[day] = counts.get(day, 0) + 1
-            if len(commits) < 100:
-                break
     return counts
 
 
