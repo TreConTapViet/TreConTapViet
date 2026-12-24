@@ -101,10 +101,17 @@ def label(day):
     return f"{d:%b} {d.day}"
 
 
+def scale(counts):
+    """The count that gets the brightest colour. One exceptional day must not turn all the others dark, so outliers are left out."""
+    values = sorted(counts.values()) or [1]
+    low, high = values[len(values) // 4], values[3 * len(values) // 4]
+    return max(n for n in values if n <= high + 1.5 * (high - low))
+
+
 def draw(counts, palette, title, note, today, moving):
-    """One calendar as SVG. The light that passes over it is a CSS animation, so it needs no script."""
+    """One calendar as SVG. The grey light that passes over it is a CSS animation, so it needs no script."""
     news, record = headline(counts, today)
-    top, bright = max(counts.values(), default=1), palette[4]
+    top, full, bright = max(counts.values(), default=1), scale(counts), palette[4]
     first = today - dt.timedelta(days=(today.weekday() + 1) % 7 + 7 * (WEEKS - 1))  # a Sunday, like on GitHub
     cells, months, month = [], [], None
     for index in range((today - first).days + 1):
@@ -114,7 +121,7 @@ def draw(counts, palette, title, note, today, moving):
         if row == 0 and day.month != month:
             month = day.month
             months.append((week, f"{day:%b}"))
-        level = math.ceil(4 * math.sqrt(n / top)) if n else 0
+        level = min(4, math.ceil(4 * math.sqrt(n / full))) if n else 0
         kind = "d" if n else ""
         if record and n == top:
             kind += " best"
@@ -135,11 +142,11 @@ def draw(counts, palette, title, note, today, moving):
 #light{{animation:sweep {SWEEP}s linear infinite}}
 .now{{animation:now 2.4s ease-in-out infinite}}
 @keyframes now{{50%{{opacity:.15}}}}
-@keyframes pop{{0%,9%,100%{{transform:scale(1)}}4%{{transform:scale(1.45)}}}}
+@keyframes pop{{0%,9%,100%{{transform:scale(1)}}4%{{transform:scale(1.5);filter:brightness(1.35) drop-shadow(0 0 4px {bright})}}}}
 @keyframes sweep{{0%{{transform:translateX(-60px) skewX(-18deg)}}50%,100%{{transform:translateX({W + 60}px) skewX(-18deg)}}}}
 @media(prefers-reduced-motion:reduce){{.d,.now,#light{{animation:none}}}}""" if moving else ""
-    light = f"""<defs><linearGradient id="g"><stop stop-color="{bright}" stop-opacity="0"/><stop offset=".5" stop-color="{bright}" stop-opacity=".42"/>\
-<stop offset="1" stop-color="{bright}" stop-opacity="0"/></linearGradient>\
+    light = f"""<defs><linearGradient id="g"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/>\
+<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>\
 <pattern id="p" x="{LEFT}" y="{TOP}" width="{STEP}" height="{STEP}" patternUnits="userSpaceOnUse"><rect width="{CELL}" height="{CELL}" rx="2" fill="#fff"/></pattern>\
 <mask id="m"><rect x="{LEFT}" y="{TOP}" width="{WEEKS * STEP}" height="{7 * STEP}" fill="url(#p)"/></mask></defs>
 <g mask="url(#m)"><rect id="light" x="-120" y="{TOP}" width="120" height="{7 * STEP}" fill="url(#g)"/></g>""" if moving else ""
