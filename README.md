@@ -70,9 +70,10 @@ Both calendars update by themselves as I work, and my best day glows when I brea
 
 ## Skills
 
-- **Frontend:** React, TypeScript, JavaScript, Vite, Tailwind CSS, Motion, Three.js
+- **Frontend:** React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, Motion, Three.js, JSXGraph
 - **Backend:** Node.js, Express, Firebase Authentication, Firestore, security rules
 - **AI:** Gemini API, Claude Code
+- **Testing and delivery:** Vitest, Playwright, Docker, GitHub Actions, Vercel
 - **Practice:** Architecture docs, decision records, unit tests for core logic, performance budgets, accessibility
 - **Languages:** Vietnamese (native), English (Aptis B2)
 
