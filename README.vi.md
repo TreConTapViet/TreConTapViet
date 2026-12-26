@@ -75,7 +75,7 @@ Cả hai bảng tự cập nhật khi mình làm việc, và ngày kỷ lục s�
 - **AI:** Gemini API, Claude Code
 - **Kiểm thử và triển khai:** Vitest, Playwright, Docker, GitHub Actions, Vercel
 - **Cách làm việc:** Tài liệu kiến trúc, ADR, unit test cho logic chính, ngân sách hiệu năng, accessibility
-- **Ngôn ngữ:** Tiếng Việt (bản ngữ), tiếng Anh (Aptis B1)
+- **Ngôn ngữ:** Tiếng Việt (bản ngữ), tiếng Anh (Aptis B2)
 
 <br>
 
