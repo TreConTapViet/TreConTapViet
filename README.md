@@ -31,19 +31,19 @@ A virtual fitting room. Enter your measurements, dress a 3D mannequin, and let a
 
 **[Visit website](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Source code](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Architecture](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
 
-### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
+### [Mathelistics](https://mathelistics.vercel.app/en)
 
-*Solo project*
+*Solo project, built with Claude Code*
 
-A vinyl-style music player for 16 young Vietnamese artists. No sign-up and no cookies: pick an artist and the record starts to spin.
+A free maths site for Vietnamese students, from grade 1 to grade 12. Change a number and watch the figure change with it, so you can see where every number in a formula comes from.
 
-- Swipe the record to change songs, control playback from the lock screen, share a link to any track
-- Search that works without typing Vietnamese accents
-- Designed around a 60 fps budget on mid-range phones: motion uses `transform` and `opacity`, and the video player loads on first tap
+- 378 lessons across 115 chapters; 30 of them have a model you can drag or adjust, from counting apples to parabolas and the unit circle
+- Type a quadratic equation and it takes you to a matching lesson
+- In Vietnamese and English, on a phone or a computer, with no account
 
-**Stack:** React, TypeScript, Zustand, Motion, Media Session API
+**Stack:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker
 
-[Source code](https://github.com/TreConTapViet/HAYLANGNGHEANHDI) &nbsp;·&nbsp; [Design notes](https://github.com/TreConTapViet/HAYLANGNGHEANHDI/tree/main/docs)
+**[Visit website](https://mathelistics.vercel.app/en)**
 
 <br>
 

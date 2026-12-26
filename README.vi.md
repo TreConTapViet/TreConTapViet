@@ -31,19 +31,19 @@ Phòng thử đồ ảo. Nhập số đo, mặc đồ cho ma-nơ-canh 3D, và đ
 
 **[Mở trang web](https://eniac-beta.vercel.app/welcome)** &nbsp;·&nbsp; [Mã nguồn](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC) &nbsp;·&nbsp; [Kiến trúc](https://github.com/dtn-cntt-sgu/hackathon2026-ENIAC/blob/main/architecture/kien-truc.md)
 
-### [Nhạc Việt](https://github.com/TreConTapViet/HAYLANGNGHEANHDI)
+### [Mathelistics](https://mathelistics.vercel.app)
 
-*Dự án cá nhân*
+*Dự án cá nhân, làm cùng Claude Code*
 
-Trình nghe nhạc kiểu đĩa than cho 16 nghệ sĩ trẻ Việt Nam. Không đăng ký, không cookie: chọn nghệ sĩ là đĩa bắt đầu quay.
+Trang học toán miễn phí cho học sinh từ lớp 1 đến lớp 12. Đổi một con số là hình đổi theo, để thấy từng con số trong công thức từ đâu mà có.
 
-- Vuốt đĩa để chuyển bài, điều khiển từ màn hình khoá, chia sẻ link tới từng bài
-- Tìm kiếm không cần gõ dấu
-- Thiết kế theo mục tiêu 60 fps trên điện thoại tầm trung: chuyển động chỉ dùng `transform` và `opacity`, trình phát video chỉ tải khi chạm lần đầu
+- 378 bài trong 115 chương; 30 bài có mô hình để kéo thả hoặc chỉnh số, từ đếm táo đến parabol và đường tròn lượng giác
+- Gõ một phương trình bậc hai, trang đưa tới bài học phù hợp
+- Có tiếng Việt và tiếng Anh, dùng được trên điện thoại và máy tính, không cần tài khoản
 
-**Công nghệ:** React, TypeScript, Zustand, Motion, Media Session API
+**Công nghệ:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker
 
-[Mã nguồn](https://github.com/TreConTapViet/HAYLANGNGHEANHDI) &nbsp;·&nbsp; [Tài liệu thiết kế](https://github.com/TreConTapViet/HAYLANGNGHEANHDI/tree/main/docs)
+**[Mở trang web](https://mathelistics.vercel.app)**
 
 <br>
 
