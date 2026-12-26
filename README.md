@@ -39,9 +39,10 @@ A free maths site for Vietnamese students, from grade 1 to grade 12. Change a nu
 
 - 378 lessons across 115 chapters; 30 of them have a model you can drag or adjust, from counting apples to parabolas and the unit circle
 - Type a quadratic equation and it takes you to a matching lesson
-- In Vietnamese and English, on a phone or a computer, with no account
+- Every lesson has four levels, from every step explained to deeper extensions, and a scratchpad to work things out
+- Menus and buttons in Vietnamese or English, lesson text in Vietnamese; works on a phone or a computer, with no account
 
-**Stack:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker
+**Stack:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker, GitHub Actions
 
 **[Visit website](https://mathelistics.vercel.app/en)**
 

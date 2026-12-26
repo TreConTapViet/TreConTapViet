@@ -39,9 +39,10 @@ Trang học toán miễn phí cho học sinh từ lớp 1 đến lớp 12. Đổ
 
 - 378 bài trong 115 chương; 30 bài có mô hình để kéo thả hoặc chỉnh số, từ đếm táo đến parabol và đường tròn lượng giác
 - Gõ một phương trình bậc hai, trang đưa tới bài học phù hợp
-- Có tiếng Việt và tiếng Anh, dùng được trên điện thoại và máy tính, không cần tài khoản
+- Bài nào cũng có bốn mức, từ giải thích từng bước đến mở rộng sâu hơn, kèm bảng nháp để tính thử
+- Giao diện tiếng Việt hoặc tiếng Anh, nội dung bài bằng tiếng Việt; dùng được trên điện thoại và máy tính, không cần tài khoản
 
-**Công nghệ:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker
+**Công nghệ:** Next.js, React, TypeScript, Tailwind CSS, JSXGraph, KaTeX, MathLive, Vitest, Playwright, Docker, GitHub Actions
 
 **[Mở trang web](https://mathelistics.vercel.app)**
 
